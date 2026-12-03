@@ -1,0 +1,334 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Daily Calm Sunscreen";
+    var p = Model.Product;
+    var soliosIndex = 2; // vị trí của Solios trên thang giá (0 = rẻ nhất)
+}
+
+<!-- ============ HERO (trang 1) ============ -->
+<section class="hero" id="home">
+    <div class="hero-deco" aria-hidden="true">
+        <span class="ray r1"></span><span class="ray r2"></span><span class="ray r3"></span><span class="ray r4"></span>
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    </div>
+
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <div class="hero-logo reveal">
+                <img src="~/images/wordmark.png" alt="Solios Suncare" width="420" height="215" />
+                <span class="hero-divider" aria-hidden="true"></span>
+                <img class="hero-app-icon" src="~/images/logo-icon.png" alt="" width="150" height="143" />
+            </div>
+
+            <p class="hero-tagline reveal">@p.Tagline</p>
+
+            <ul class="palette reveal" aria-label="Brand colors">
+                <li style="--c:#F4C66E" title="Sunlight #F4C66E"></li>
+                <li style="--c:#F3E2C8" title="Cream #F3E2C8"></li>
+                <li style="--c:#D9B183" title="Sand #D9B183"></li>
+                <li style="--c:#7B5A3C" title="Cocoa #7B5A3C"></li>
+            </ul>
+
+            <p class="hero-desc reveal">@p.Description</p>
+            <hr class="short-rule reveal" />
+
+            <ul class="hero-features reveal">
+                @foreach (var f in p.Highlights)
+                {
+                    <li>
+                        <partial name="_Icon" model="f.Icon" />
+                        <span>@f.Text</span>
+                    </li>
+                }
+            </ul>
+
+            <div class="hero-cta reveal">
+                <a href="#product" class="btn">Discover the label</a>
+                <a href="#contact" class="btn btn-ghost">@p.PriceDisplay · @(p.VolumeMl) mL</a>
+            </div>
+        </div>
+
+        <div class="hero-visual reveal">
+            <div class="sun-glow" aria-hidden="true"></div>
+            <img class="hero-product" src="~/images/product.png" alt="Solios Daily Sunscreen tube and box, SPF 50+ PA++++, 50 ml" width="588" height="532" />
+            <div class="badge-float badge-spf"><strong>@p.Spf</strong><span>@p.Pa</span></div>
+            <div class="badge-float badge-ml"><strong>@p.VolumeMl</strong><span>mL</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PRODUCT / THE LABEL (trang 2 – trái) ============ -->
+<section class="section" id="product">
+    <div class="container">
+        <div class="eyebrow reveal">SOLIOS <span>/</span> SUNCARE</div>
+        <h2 class="display reveal">Made for Your <em>Everyday Sun.</em></h2>
+        <svg class="swash reveal" viewBox="0 0 360 24" aria-hidden="true"><path d="M4 18C90 6 220 2 356 10" /></svg>
+
+        <div class="label-grid">
+            <figure class="label-visual reveal">
+                <img src="~/images/product-stone.jpg" alt="Solios Daily Calm Sunscreen on a stone pedestal" width="525" height="715" loading="lazy" />
+            </figure>
+
+            <div class="label-info">
+                <div class="step-tag reveal"><span>01</span>The Label</div>
+                <h3 class="product-name reveal">@p.Name</h3>
+
+                <div class="pill-row reveal">
+                    <span class="pill pill-sun">@p.Spf @p.Pa</span>
+                    <span class="pill">@(p.VolumeMl) mL</span>
+                    <span class="pill">Daily use</span>
+                </div>
+
+                <ul class="icon-list reveal">
+                    @foreach (var f in p.LabelFeatures)
+                    {
+                        <li><partial name="_Icon" model="f.Icon" /><span>@f.Text</span></li>
+                    }
+                </ul>
+
+                <div class="directions reveal">
+                    <h4>Directions:</h4>
+                    <p>@p.Directions</p>
+                </div>
+
+                <div class="price-card reveal" id="price">
+                    <div class="step-tag"><span>03</span>The Price</div>
+                    <div class="price-value">
+                        <strong data-count="@(p.PriceVnd.ToString("0"))">@p.PriceDisplay</strong>
+                        <span>/ @(p.VolumeMl) mL</span>
+                        <em>@p.PriceLabel</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ TARGET CUSTOMERS + SALES CHANNELS (trang 2 – phải) ============ -->
+<section class="section section-tint" id="customers">
+    <div class="container">
+        <div class="two-col">
+            <div class="card audience-card reveal">
+                <div class="step-tag"><span>02</span>Target Customers</div>
+                <div class="audience-body">
+                    <img class="audience-photo" src="~/images/woman.png" alt="Young woman smiling in the sun" width="239" height="226" loading="lazy" />
+                    <div>
+                        <h3 class="serif-title">@Model.AudienceTitle</h3>
+                        <ul class="segment-list">
+                            @foreach (var s in Model.Audience)
+                            {
+                                <li>
+                                    <partial name="_Icon" model="s.Icon" />
+                                    <span class="segment-label">@s.Label</span>
+                                    <span class="segment-desc">@s.Description</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card channels-card reveal">
+                <div class="step-tag"><span>04</span>Sales Channels</div>
+                <div class="channels">
+                    @foreach (var c in Model.Channels)
+                    {
+                        <div class="channel">
+                            <div class="channel-icon"><partial name="_Icon" model="c.Icon" /></div>
+                            <div>
+                                <span class="channel-title">@c.Title</span>
+                                <p>@c.Description</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ BRAND POSITIONING (trang 3) ============ -->
+<section class="section" id="positioning">
+    <div class="container">
+        <div class="positioning-head">
+            <div>
+                <div class="eyebrow reveal">SOLIOS <span>/</span> SUNCARE</div>
+                <h2 class="display reveal">Brand Positioning</h2>
+                <p class="display-sub reveal">From Competitor Benchmarking to Strategic Positioning</p>
+                <svg class="swash reveal" viewBox="0 0 360 24" aria-hidden="true"><path d="M4 18C90 6 220 2 356 10" /></svg>
+            </div>
+            <div class="card statement reveal">
+                <img src="~/images/logo-icon.png" alt="" width="84" height="80" loading="lazy" />
+                <p><strong><em>SOLIOS</em></strong> @Model.BrandStatement</p>
+            </div>
+        </div>
+
+        <div class="card bench reveal">
+            <div class="step-tag"><span>01</span>Competitor Benchmarking</div>
+
+            <div class="bench-scroll">
+                <table class="bench-table">
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="sr-only">Attribute</span></th>
+                            @foreach (var c in Model.Competitors)
+                            {
+                                <th scope="col">
+                                    <img src="@Url.Content("~/images/" + c.Image)" alt="" width="140" height="175" loading="lazy" />
+                                    <span>@c.Name</span>
+                                </th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><span class="row-pill">Size</span></th>
+                            @foreach (var c in Model.Competitors) { <td>@c.Size</td> }
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="row-pill">Price</span></th>
+                            @foreach (var c in Model.Competitors) { <td><strong>@c.PriceDisplay</strong></td> }
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="row-pill">Positioning</span></th>
+                            @foreach (var c in Model.Competitors) { <td>@c.Positioning</td> }
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="scale" aria-label="Price positioning scale">
+                <span class="scale-end">Affordable</span>
+                <div class="scale-track">
+                    @for (var i = 0; i < Model.Competitors.Count; i++)
+                    {
+                        var c = Model.Competitors[i];
+                        var left = (i + 0.5) / Model.Competitors.Count * 100;
+                        <button type="button" class="scale-dot @(i == soliosIndex ? "is-solios" : "")"
+                                style="left:@(left.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%"
+                                data-tip="@c.Name · @c.PriceDisplay">
+                            <span class="sr-only">@c.Name</span>
+                        </button>
+                    }
+                    <div class="scale-solios" style="left:@(((soliosIndex + 0.5) / Model.Competitors.Count * 100).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%">
+                        <img src="~/images/wordmark.png" alt="Solios" width="110" />
+                    </div>
+                    <span class="scale-label" style="left:@(((soliosIndex + 0.5) / Model.Competitors.Count * 100).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%">Accessible Premium</span>
+                    <span class="scale-tip" role="status" aria-live="polite"></span>
+                </div>
+                <span class="scale-end">Higher-priced</span>
+            </div>
+        </div>
+
+        <div class="two-col">
+            <div class="card pricepos reveal">
+                <div class="step-tag"><span>02</span>Our Price Position</div>
+                <div class="pricepos-body">
+                    <img src="~/images/product.png" alt="" width="588" height="532" loading="lazy" />
+                    <div>
+                        <h3 class="serif-title"><em>SOLIOS</em> Daily Calm Sunscreen</h3>
+                        <div class="pill pill-lg">@p.PriceDisplay <small>/ @(p.VolumeMl) mL</small></div>
+                        <div class="pill pill-sun pill-italic">Accessible Premium</div>
+                        <ul class="icon-list compact">
+                            @foreach (var f in p.PricePosition)
+                            {
+                                <li><partial name="_Icon" model="f.Icon" /><span>@f.Text</span></li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <div class="step-tag"><span>03</span>Target Segment</div>
+                <h3 class="serif-title">@Model.AudienceTitle</h3>
+                <ul class="segment-list segment-rows">
+                    @foreach (var s in Model.Audience)
+                    {
+                        <li>
+                            <partial name="_Icon" model="s.Icon" />
+                            <span class="segment-label">@s.Label</span>
+                            <span class="segment-desc">@s.Description</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <blockquote class="closing reveal">@Model.ClosingLine</blockquote>
+    </div>
+</section>
+
+<!-- ============ THE FUTURE ============ -->
+<section class="section section-tint" id="future">
+    <div class="container">
+        <div class="step-tag reveal"><span>05</span>The Future</div>
+        <h2 class="display reveal">A three-year <em>sunrise.</em></h2>
+
+        <ol class="timeline">
+            @foreach (var step in Model.Roadmap)
+            {
+                <li class="reveal">
+                    <div class="timeline-icon"><partial name="_Icon" model="step.Icon" /></div>
+                    <h4>@step.Year</h4>
+                    <p>@step.Description</p>
+                </li>
+            }
+        </ol>
+    </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="section" id="team">
+    <div class="container">
+        <div class="team-head">
+            <div>
+                <div class="eyebrow reveal">Brought to you by</div>
+                <h2 class="aliens reveal">@Model.TeamName</h2>
+            </div>
+            <p class="reveal">Five members, one sunscreen brand — from the label and the price to the positioning and the roadmap.</p>
+        </div>
+
+        <ul class="team-grid">
+            @foreach (var m in Model.Team)
+            {
+                <li class="member reveal">
+                    <span class="avatar" aria-hidden="true">@m.Initial</span>
+                    <strong>@m.Name</strong>
+                    <span>@m.StudentId</span>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+<!-- ============ CTA / SUBSCRIBE ============ -->
+<section class="cta" id="contact">
+    <div class="container cta-grid">
+        <div class="reveal">
+            <h2 class="display light">Be first in the <em>sun.</em></h2>
+            <p>Solios Daily Calm Sunscreen — <strong>@p.PriceDisplay / @(p.VolumeMl) mL</strong>. Coming to TikTok Shop, Shopee, beauty retailers and pop-up stores.</p>
+
+            <form class="subscribe" asp-controller="Home" asp-action="Subscribe" method="post" novalidate>
+                <label for="Email" class="sr-only">Email</label>
+                <input id="Email" name="Email" type="email" placeholder="your@email.com" autocomplete="email" required maxlength="120"
+                       value="@(TempData["SubscribeEmail"] as string)" />
+                <button type="submit" class="btn">Notify me <partial name="_Icon" model='"arrow"' /></button>
+            </form>
+
+            @if (TempData["SubscribeSuccess"] is string ok)
+            {
+                <p class="form-msg success" role="status">@ok</p>
+            }
+            @if (TempData["SubscribeError"] is string err)
+            {
+                <p class="form-msg error" role="alert">@err</p>
+            }
+            <p class="form-msg error js-error" role="alert" hidden></p>
+        </div>
+
+        <div class="cta-visual reveal" aria-hidden="true">
+            <img src="~/images/logo-icon.png" alt="" width="220" height="210" loading="lazy" />
+        </div>
+    </div>
+</section>

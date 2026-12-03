@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <script>document.documentElement.classList.add("js");</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] is string t ? t + " · " : "")Solios Suncare</title>
+    <meta name="description" content="Solios Daily Calm Sunscreen SPF 50+ PA++++ — Light on Skin, Strong in Sun." />
+    <meta name="theme-color" content="#FBF3E6" />
+    <link rel="icon" type="image/png" href="~/images/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:wght@400;600;700;800&family=Josefin+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body id="top">
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Solios home">
+                <img src="~/images/logo-icon.png" alt="" width="40" height="38" />
+                <span class="brand-text">SOLIOS <span class="brand-sep">/</span> <span class="brand-sub">SUNCARE</span></span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="site-nav" id="site-nav">
+                <a href="/#product" data-spy="product">Product</a>
+                <a href="/#customers" data-spy="customers">Customers</a>
+                <a href="/#positioning" data-spy="positioning">Positioning</a>
+                <a href="/#future" data-spy="future">The Future</a>
+                <a href="/#team" data-spy="team">Team</a>
+                <a href="/#contact" class="btn btn-sm">Get Solios</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <img class="footer-logo" src="~/images/wordmark.png" alt="Solios Suncare" width="150" />
+                <p class="footer-tag">Light on Skin, Strong in Sun.</p>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <a href="/#product">The Label</a>
+                <a href="/#positioning">Brand Positioning</a>
+                <a href="/#future">Roadmap</a>
+            </div>
+            <div>
+                <h4>Shop</h4>
+                <span>TikTok Shop</span>
+                <span>Shopee</span>
+                <span>Beauty retailers &amp; pop-ups</span>
+            </div>
+            <div>
+                <h4>Made by</h4>
+                <span class="footer-team">Team Aliens</span>
+                <a href="/#team">Meet the team</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>&copy; <span data-year>2026</span> Solios Suncare · Student project by Team Aliens</span>
+            <a href="#top" class="to-top" aria-label="Back to top">↑</a>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
